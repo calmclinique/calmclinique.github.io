@@ -1,14 +1,13 @@
 /* =====================================================================
-   MÓDULO DE ANÁLISE DE RADIOGRAFIAS — camada visual + assistente de leitura
-   Estilo DIO: marcação na imagem, legenda interativa, desenho e relatório.
-   Não detecta achados sozinho: quem aponta é o dentista; o módulo organiza,
-   desenha, escreve o relatório e guarda no prontuário.
+   MÓDULO DE ANÁLISE DE RADIOGRAFIAS — camada visual + segunda leitura
+   Marcação na imagem, desenho, legenda numerada e relatório.
+   Quem aponta o achado é o dentista; o módulo organiza, desenha e escreve.
    ===================================================================== */
 (function () {
   if (typeof views === 'undefined' || typeof db === 'undefined') return;
 
   /* ------------------------------------------------------------------
-     1) BASE DE LEITURA (roteiro por tipo de exame)
+     1) BASE DE LEITURA
      ------------------------------------------------------------------ */
   const CATS = [
     ['carie', 'Cárie', '#e11d48'],
@@ -54,25 +53,36 @@
     ]
   };
 
+  // Erros clássicos de leitura: entram no painel como lembrete antes de fechar
+  const ARMADILHAS = [
+    ['Burnout cervical', 'Faixa radiolúcida entre ápice e osso alveolar que imita cárie cervical. Confira a margem gengival e o contorno do esmalte.'],
+    ['Imagem fantasma', 'Objeto metálico ou estrutura do lado oposto, desfocada e mais alta. Se não há correspondente real no mesmo lado, é artefato.'],
+    ['Forame mentoniano', 'Radiolucidez redonda sobre o ápice de pré-molar. Veja se a lâmina dura segue contínua e se comunica com o canal.'],
+    ['Sobreposição da coluna', 'Vértebras sobre incisivos superiores podem parecer lesão. Peça outra angulação antes de concluir.'],
+    ['Cárie inicial em panorâmica', 'A panorâmica não serve para cárie proximal. Aponte "necessita interproximal".']
+  ];
+
   const FONTES = [
-    ['Revisão geral de revisões sistemáticas sobre IA em panorâmicas', 'Dentomaxillofacial Radiology, 2023', 'https://academic.oup.com/dmfr/article-abstract/52/7/20230284/7497205'],
+    ['Revisão de revisões sistemáticas: IA em radiografias panorâmicas', 'Dentomaxillofacial Radiology, 2023', 'https://academic.oup.com/dmfr/article-abstract/52/7/20230284/7497205'],
     ['Numeração dental e detecção de cárie com redes neurais (935 panorâmicas, FORP-USP)', 'PLOS Digital Health, 2025', 'https://journals.plos.org/digitalhealth/article?id=10.1371/journal.pdig.0001074'],
-    ['Desempenho de sistema de IA em dentição mista', 'J Imaging Informatics in Medicine, 2026', 'https://link.springer.com/article/10.1007/s10278-026-01990-4'],
-    ['Papiron: 217 mil panorâmicas para modelos de deep learning', 'FAPESP / Papaiz', 'https://bv.fapesp.br/pt/auxilios/111803/papiron-plataforma-auxilio-ao-diagnostico-em-panoramicas-odontologicas'],
-    ['Software com IA é dispositivo médico no Brasil', 'ANVISA — RDC 657/2022 e RDC 751/2022', 'https://densya.com.br/blog/ia-diagnostico-radiografico-odontologia']
+    ['Sinais radiográficos de risco ao nervo alveolar inferior (Rood & Shehab)', 'PubMed 2322523', 'https://pubmed.ncbi.nlm.nih.gov/2322523'],
+    ['Acurácia de periapical e panorâmica na periodontite apical', 'La radiologia medica, 2024', 'https://link.springer.com/article/10.1007/s11547-024-01882-z'],
+    ['Artefatos radiográficos no diagnóstico de cárie (metanálise)', 'Oral Radiology, 2025', 'https://link.springer.com/article/10.1007/s11282-025-00879-2'],
+    ['Detecção radiográfica de cárie: revisão sistemática', 'Journal of Dentistry, 2015', 'https://pubmed.ncbi.nlm.nih.gov/25724114'],
+    ['Acurácia do 2D na periodontite', 'J Clin Periodontol, 2025', 'https://onlinelibrary.wiley.com/doi/full/10.1111/jcpe.14137'],
+    ['Software com IA é dispositivo médico no Brasil', 'ANVISA — RDC 657/2022', 'https://densya.com.br/blog/ia-diagnostico-radiografico-odontologia']
   ];
 
   /* ------------------------------------------------------------------
      2) ESTADO
      ------------------------------------------------------------------ */
-  const KEY = 'clinica-rx-v1';
   db.rx = db.rx || [];
-  let R = null;                    // análise aberta
-  let IMG = null;                  // Image carregada
-  let FERR = 'pino';               // pino | circulo | seta | livre | borracha
+  let R = null;
+  let IMG = null;
+  let FERR = 'pino';
   let COR = '#e11d48';
-  let traco = null;                // traço em andamento
-  let arrasto = null;              // arrasto da seta
+  let traco = null;
+  let arrasto = null;
   let nuvem = null;
 
   const $ = s => document.querySelector(s);
@@ -80,7 +90,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 
   /* ------------------------------------------------------------------
-     3) ESTILO (injetado, para não depender do estilo.css publicado)
+     3) ESTILO
      ------------------------------------------------------------------ */
   const CSS = `
   .rx-topo{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
@@ -95,7 +105,8 @@
     border:2px solid transparent;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
   .rx-cores i.on{border-color:#111;transform:scale(1.1)}
   .rx-lista{list-style:none;padding:0;margin:0}
-  .rx-lista li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--ln,#e2e2e2);cursor:pointer}
+  .rx-lista li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;
+    border-bottom:1px solid var(--ln,#e2e2e2);cursor:pointer}
   .rx-lista li:hover{background:rgba(0,0,0,.02)}
   .rx-num{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;
     color:#fff;font-size:12px;font-weight:600}
@@ -120,7 +131,7 @@
   }
 
   /* ------------------------------------------------------------------
-     4) NUVEM (leitura e gravação das análises, sem mexer no resto do app)
+     4) NUVEM
      ------------------------------------------------------------------ */
   function ligarNuvem() {
     if (nuvem || !window.claude || !window.claude.use) return;
@@ -147,6 +158,9 @@
     if (v('#rx-sint') != null) R.sintese = v('#rx-sint');
     if (v('#rx-por') != null) R.por = v('#rx-por');
     if (v('#rx-cro') != null) R.cro = v('#rx-cro');
+    if (v('#rx-par') != null) R.parecer = v('#rx-par');
+    if (v('#rx-cat') != null) R.ultCat = v('#rx-cat');
+    if (v('#rx-cer') != null) R.ultCer = v('#rx-cer');
   }
 
   function salvarAnalise() {
@@ -167,7 +181,7 @@
   }
 
   /* ------------------------------------------------------------------
-     5) IMAGENS DO PACIENTE
+     5) IMAGENS
      ------------------------------------------------------------------ */
   function exames() {
     const out = [];
@@ -212,13 +226,26 @@
         <li data-rx-reabrir="${esc(a.id)}">
           <span class="rx-num" style="background:#17655c">${(a.achados || []).length}</span>
           <span><b>${esc(a.img || 'Radiografia')}</b>
-          <small>${dt(a.data)} · ${esc(a.tipo || '')} · ${esc(nome(a.pid))}${a.por ? ' · ' + esc(a.por) : ''}</small></span>
+          <small>${dt(a.data)} · ${esc(a.tipo || '')} · ${esc(nome(a.pid))}${a.por ? ' · ' + esc(a.por) : ''}${a.parecer ? ' · com segunda leitura' : ''}</small></span>
         </li>`).join('')}</ul>`;
   }
 
   /* ------------------------------------------------------------------
      7) RELATÓRIO
      ------------------------------------------------------------------ */
+  function sugestoes(a) {
+    const m = {
+      carie: 'Avaliação e restauração', periapical: 'Avaliação endodôntica / retratamento',
+      osso: 'Avaliação periodontal e raspagem', canal: 'Reavaliação do tratamento endodôntico',
+      restauracao: 'Reavaliação da restauração ou coroa', implante: 'Manutenção do implante',
+      ausente: 'Avaliação para reabilitação', fratura: 'Avaliação de fratura / reabsorção',
+      calculo: 'Raspagem e orientação de higiene', outro: 'Avaliação clínica do achado'
+    };
+    const s = new Set();
+    (a.achados || []).forEach(c => s.add(`${m[c.cat] || 'Avaliação'} — dente ${c.dente || '?'}`));
+    return [...s];
+  }
+
   function textoRelatorio(a) {
     const p = db.pac.find(x => x.id == a.pid) || {};
     const L = [];
@@ -246,11 +273,18 @@
     L.push((a.sintese || ((a.achados || []).length
       ? 'Achados acima descritos. Conduta a definir pelo profissional responsável após exame clínico.'
       : 'Sem achados marcados. Reavaliar se houver queixa clínica.')).trim());
-    const cond = a.condutas || sugestoes(a);
+    const cond = (a.condutas && a.condutas.length) ? a.condutas : sugestoes(a);
     if (cond.length) {
       L.push('');
       L.push('Procedimentos sugeridos a partir dos achados (revisar antes de orçar):');
       cond.forEach(c => L.push('  - ' + c));
+    }
+    if (a.parecer && a.parecer.trim()) {
+      L.push('');
+      L.push('5. SEGUNDA LEITURA — ASSISTENTE (APOIO, NÃO LAUDO)');
+      L.push('Leitura independente por assistente de IA especializado, revista pelo profissional abaixo.');
+      L.push('');
+      a.parecer.trim().split('\n').forEach(l => L.push(l));
     }
     L.push('');
     L.push('Revisão e responsabilidade: ' + (a.por || '—') + (a.cro ? '  ·  CRO ' + a.cro : ''));
@@ -258,19 +292,6 @@
     L.push('A leitura foi feita por profissional habilitado, com apoio de ferramenta de marcação');
     L.push('e de roteiro baseado na literatura. A interpretação final é do cirurgião-dentista.');
     return L.join('\n');
-  }
-
-  function sugestoes(a) {
-    const m = {
-      carie: 'Avaliação e restauração', periapical: 'Avaliação endodôntica / retratamento',
-      osso: 'Avaliação periodontal e raspagem', canal: 'Reavaliação do tratamento endodôntico',
-      restauracao: 'Reavaliação da restauração ou coroa', implante: 'Manutenção do implante',
-      ausente: 'Avaliação para reabilitação', fratura: 'Avaliação de fratura / reabsorção',
-      calculo: 'Raspagem e orientação de higiene', outro: 'Avaliação clínica do achado'
-    };
-    const s = new Set();
-    (a.achados || []).forEach(c => s.add(`${m[c.cat] || 'Avaliação'} — dente ${c.dente || '?'}`));
-    return [...s];
   }
 
   function imprimirAnalise(a) {
@@ -303,6 +324,7 @@
   }
 
   function rxMontar() {
+    injetarEstilo();
     if (tab !== 'Raio-X' || !R) return;
     const cv = $('#rxcv');
     if (!cv || !R.src) return;
@@ -310,7 +332,7 @@
       IMG = new Image();
       IMG.crossOrigin = 'anonymous';
       IMG.__src = R.src;
-      IMG.onload = () => { const c = $('#rxcv'); if (c) rxMontar(); };
+      IMG.onload = rxMontar;
       IMG.onerror = () => {
         const p = $('#rx-erro');
         if (p) p.textContent = 'Não foi possível abrir a imagem. Volte e tente de novo.';
@@ -448,7 +470,7 @@
   }));
 
   /* ------------------------------------------------------------------
-     10) TELA DA ANÁLISE
+     10) TELA
      ------------------------------------------------------------------ */
   function telaEditor() {
     const p = db.pac.find(x => x.id == R.pid) || {};
@@ -466,8 +488,8 @@
       <label>Dente (FDI)<input id="rx-dente" inputmode="numeric" placeholder="ex.: 36" value="${esc(R.ultDente || '')}"></label>
     </div>
     <div class="row">
-      <label>Categoria<select id="rx-cat">${CATS.map(c => `<option value="${c[0]}">${c[1]}</option>`).join('')}</select></label>
-      <label>Certeza<select id="rx-cer">${CER.map(c => `<option ${c == 'Moderada' ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
+      <label>Categoria<select id="rx-cat">${CATS.map(c => `<option value="${c[0]}" ${c[0] == R.ultCat ? 'selected' : ''}>${c[1]}</option>`).join('')}</select></label>
+      <label>Certeza<select id="rx-cer">${CER.map(c => `<option ${c == (R.ultCer || 'Moderada') ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
     </div>
     <label>Observação do achado<textarea id="rx-nota" rows="2" placeholder="Ex.: radiolucidez na face mesial, próxima à polpa"></textarea></label>
 
@@ -490,9 +512,18 @@
       </div>`).join('')}
     </details>
 
+    <details style="margin:14px 0">
+      <summary><b>Erros clássicos de leitura</b></summary>
+      <ul style="margin:8px 0 0 18px;padding:0;font-size:13px">
+        ${ARMADILHAS.map(([t, d]) => `<li style="margin:6px 0"><b>${esc(t)}</b><br>${esc(d)}</li>`).join('')}
+      </ul>
+    </details>
+
     <label>Qualidade da imagem<textarea id="rx-qual" rows="2" placeholder="Posicionamento, contraste, áreas cortadas, o que isso limita">${esc(R.qualidade || '')}</textarea></label>
     <label>Estruturas e osso<textarea id="rx-estr" rows="2" placeholder="Seios maxilares, canal mandibular, ATM, calcificações">${esc(R.estruturas || '')}</textarea></label>
     <label>Síntese e conduta<textarea id="rx-sint" rows="3">${esc(R.sintese || '')}</textarea></label>
+    <label>Parecer do assistente (opcional — cole aqui a segunda leitura)
+      <textarea id="rx-par" rows="6" placeholder="Cole o relatório do assistente Radiologista. Ele entra no PDF como segunda opinião, identificado como apoio à leitura.">${esc(R.parecer || '')}</textarea></label>
     <div class="row">
       <label>Seu nome<input id="rx-por" value="${esc(R.por || (window.me && window.me.nome) || '')}"></label>
       <label>CRO<input id="rx-cro" value="${esc(R.cro || '')}"></label>
@@ -524,7 +555,7 @@
         <b style="font-size:13px">${esc(t)}</b>
         <span class="rx-chip">${ROTEIROS[t].reduce((a, s) => a + s[1].length, 0)} itens</span>
         <div style="font-size:12px;color:#66707a">${ROTEIROS[t].map(s => s[0]).join(' · ')}</div></div>`).join('') +
-        '<p class="rx-dica">Roteiro montado a partir da literatura de radiologia odontológica. Fontes no fim da análise.</p>');
+        '<p class="rx-dica">Roteiro montado a partir da literatura de radiologia odontológica, com as fontes no fim de cada análise.</p>');
   };
 
   function rxRepintar() {
@@ -544,10 +575,11 @@
       if (!ex) return;
       R = {
         id: uid(), pid: +b.dataset.rxPid || ex.pid, ref: ex.ref, src: fonte(ex), img: ex.nome,
-        tipo: 'Panorâmica', data: hoje, achados: [], desenhos: [], por: (window.me && window.me.nome) || '', cro: ''
+        tipo: 'Panorâmica', data: hoje, achados: [], desenhos: [],
+        por: (window.me && window.me.nome) || '', cro: ''
       };
       if (sel == null) sel = R.pid;
-      IMG = null; draw();
+      IMG = null; rxRepintar();
       return;
     }
     if (b.dataset.rxReabrir) {
@@ -555,11 +587,11 @@
       if (!a) return;
       const ex = exames().find(x => String(x.ref) === String(a.ref));
       R = { ...a, src: ex ? fonte(ex) : (a.src || '') };
-      IMG = null; draw();
+      IMG = null; rxRepintar();
       return;
     }
-    if (b.dataset.rxFerr) { FERR = b.dataset.rxFerr; draw(); return; }
-    if (b.dataset.rxCor) { COR = b.dataset.rxCor; draw(); return; }
+    if (b.dataset.rxFerr) { FERR = b.dataset.rxFerr; rxRepintar(); return; }
+    if (b.dataset.rxCor) { COR = b.dataset.rxCor; rxRepintar(); return; }
     if (b.dataset.rxVoltar) { R = null; IMG = null; draw(); return; }
     if (b.dataset.rxSel) {
       const i = (R.achados || []).findIndex(c => c.id === b.dataset.rxSel);
@@ -587,6 +619,7 @@
       if (!R) return;
       campos();
       R.condutas = sugestoes(R);
+      salvarAnalise();
       imprimirAnalise(R);
       return;
     }
@@ -605,22 +638,19 @@
     }
   });
 
-  // o canvas precisa ser redesenhado depois de cada render da tela
   const rxDrawOriginal = draw;
   draw = function () {
     rxDrawOriginal.apply(null, arguments);
     if (tab === 'Raio-X' && R) { try { rxMontar(); } catch (e) {} }
   };
 
-  // a nuvem só fica pronta depois do login: tenta por um tempo
   let tentativas = 0;
   const tentarNuvem = setInterval(() => {
     ligarNuvem();
     if (nuvem || ++tentativas > 20) clearInterval(tentarNuvem);
   }, 1500);
 
-  // a aba precisa aparecer na navegação assim que o módulo carrega
   try { draw(); } catch (e) {}
 
-  window.__RX = { estado: () => ({ R, FERR, COR, achados: R ? R.achados.length : 0 }), roteiros: ROTEIROS, fontes: FONTES };
+  window.__RX = { estado: () => ({ R, FERR, COR, achados: R ? R.achados.length : 0 }), roteiros: ROTEIROS, fontes: FONTES, armadilhas: ARMADILHAS };
 })();
