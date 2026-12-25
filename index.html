@@ -1,5 +1,289 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head><meta charset="utf-8"><title>Calm Clinique</title></head>
-<body><h1>Calm Clinique</h1><p>Site em publicação.</p></body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calm Clinique — Odontologia estética e harmonização facial</title>
+<meta name="description" content="Calm Clinique: odontologia estética, facetas, clareamento e harmonização orofacial com avaliação individual e acompanhamento próximo.">
+<meta name="theme-color" content="#12332e">
+<meta property="og:title" content="Calm Clinique">
+<meta property="og:description" content="Odontologia estética e harmonização orofacial com avaliação individual.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312332e'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='32' fill='%23e9dcc3' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --areia:#f7f3ec; --creme:#efe6d8; --escuro:#12332e; --escuro2:#1b4a42;
+  --dourado:#b08d57; --texto:#1e2a28; --suave:#5d6b68; --linha:#dcd3c4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--areia);color:var(--texto);
+  font:17px/1.65 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.08}
+h2{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.2}
+h3{font-size:1.15rem;margin-bottom:.4rem}
+p{margin:0 0 1rem}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.olho{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dourado);font-weight:700}
+
+header{position:sticky;top:0;z-index:50;background:rgba(247,243,236,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.selo{width:38px;height:38px;border-radius:50%;background:var(--escuro);color:#e9dcc3;
+  display:grid;place-items:center;font-family:Georgia,serif;font-size:19px}
+.marca b{font-family:Georgia,serif;font-size:1.12rem;font-weight:400;letter-spacing:.02em}
+.marca small{display:block;font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;color:var(--suave)}
+nav{display:flex;gap:22px;font-size:.9rem}
+nav a{text-decoration:none;color:var(--suave)}
+nav a:hover{color:var(--escuro)}
+.acoes{display:flex;gap:10px;align-items:center}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;
+  text-decoration:none;font-size:.94rem;border:1px solid transparent;cursor:pointer;transition:.18s;min-height:46px}
+.btn.p{background:var(--escuro);color:#f3ece0}
+.btn.p:hover{background:var(--escuro2)}
+.btn.v{background:transparent;border-color:var(--linha);color:var(--escuro)}
+.btn.v:hover{border-color:var(--escuro)}
+.btn.d{background:var(--dourado);color:#231c10}
+.btn.d:hover{filter:brightness(1.06)}
+
+.capa{position:relative;overflow:hidden;background:linear-gradient(160deg,#0f2b27 0%,#1b4a42 55%,#276055 100%);color:#f4eee3}
+.capa::after{content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;
+  background:radial-gradient(closest-side,rgba(176,141,87,.28),transparent 70%)}
+.capa .wrap{position:relative;z-index:2;padding-top:clamp(56px,9vw,104px);padding-bottom:clamp(56px,9vw,104px)}
+.capa h1{max-width:16ch;color:#fbf7ef}
+.capa h1 em{font-style:italic;color:#e3cfa8}
+.capa p{max-width:46ch;color:#d9d2c4;font-size:1.06rem;margin-top:1.2rem}
+.capa .acoes{margin-top:2rem;flex-wrap:wrap}
+.capa .btn.v{border-color:rgba(244,238,227,.35);color:#f4eee3}
+.capa .btn.v:hover{border-color:#f4eee3}
+.selos{display:flex;flex-wrap:wrap;gap:14px 30px;margin-top:2.6rem;padding-top:1.4rem;
+  border-top:1px solid rgba(244,238,227,.18);font-size:.86rem;color:#c9c2b4}
+.selos span::before{content:"✓";color:#8fbfa8;margin-right:8px;font-weight:700}
+
+section{padding:clamp(52px,8vw,88px) 0}
+.cab{max-width:56ch;margin-bottom:2.4rem}
+.cab p{color:var(--suave);margin-top:.8rem;font-size:1.02rem}
+.grade{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.cartao{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:26px 24px}
+.cartao p{color:var(--suave);font-size:.95rem;margin:0}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--creme);display:grid;place-items:center;
+  margin-bottom:14px;color:var(--escuro)}
+.ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+.escura{background:var(--escuro);color:#f0e9dc}
+.escura h2{color:#fbf7ef}
+.escura .cab p{color:#bdb6a8}
+.escura .cartao{background:rgba(255,255,255,.05);border-color:rgba(244,238,227,.16)}
+.escura .cartao p{color:#c4bdae}
+.escura .ico{background:rgba(255,255,255,.08);color:#e3cfa8}
+
+.etapas{counter-reset:e;display:grid;gap:0;border-top:1px solid var(--linha)}
+.etapa{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:24px 0;border-bottom:1px solid var(--linha)}
+.etapa::before{counter-increment:e;content:counter(e,decimal-leading-zero);font-family:Georgia,serif;
+  font-size:1.5rem;color:var(--dourado)}
+.etapa p{margin:0;color:var(--suave);font-size:.95rem}
+
+.lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 26px;
+  list-style:none;padding:0;margin:0}
+.lista li{padding:12px 0;border-bottom:1px solid rgba(244,238,227,.16);display:flex;gap:10px;align-items:baseline;font-size:.97rem}
+.lista li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--dourado);flex:0 0 auto;transform:translateY(-2px)}
+
+.contato{background:var(--creme);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.bloco-contato{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.dado{margin-bottom:1.1rem}
+.dado b{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--suave);margin-bottom:.2rem}
+.dado span{font-size:1.02rem}
+.dado a{text-decoration:none;border-bottom:1px solid var(--dourado)}
+.mapa{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:22px;font-size:.92rem;color:var(--suave)}
+
+footer{background:var(--escuro);color:#a9a294;padding:34px 0;font-size:.84rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+footer a{color:#d8d1c2;text-decoration:none}
+.tagpro{display:inline-block;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;
+  border:1px solid rgba(244,238,227,.3);border-radius:999px;padding:3px 9px;color:#c9c2b4;margin-left:8px}
+
+@media (max-width:820px){
+  nav{display:none}
+  .bloco-contato{grid-template-columns:1fr}
+  .capa h1{max-width:20ch}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap topo">
+    <a class="marca" href="#inicio">
+      <span class="selo" aria-hidden="true">C</span>
+      <span><b>Calm Clinique</b><small>Odontologia estética</small></span>
+    </a>
+    <nav aria-label="Seções">
+      <a href="#sobre">A clínica</a>
+      <a href="#tratamentos">Tratamentos</a>
+      <a href="#como">Como funciona</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="acoes">
+      <a class="btn v" href="app/">Área da equipe</a>
+      <a class="btn p" data-zap href="#contato">Agendar avaliação</a>
+    </div>
+  </div>
+</header>
+
+<div class="capa" id="inicio">
+  <div class="wrap">
+    <p class="olho">Harmonização orofacial e estética dental</p>
+    <h1>Sorriso e expressão em <em>equilíbrio</em> com o seu rosto.</h1>
+    <p>Avaliação individual, plano de tratamento explicado passo a passo e acompanhamento próximo — do primeiro exame ao resultado final.</p>
+    <div class="acoes">
+      <a class="btn d" data-zap>Agendar minha avaliação</a>
+      <a class="btn v" href="#tratamentos">Ver tratamentos</a>
+    </div>
+    <div class="selos">
+      <span>Atendimento individualizado</span>
+      <span>Plano de tratamento por escrito</span>
+      <span>Retorno incluído</span>
+    </div>
+  </div>
+</div>
+
+<section id="sobre">
+  <div class="wrap">
+    <div class="cab">
+      <p class="olho">A clínica</p>
+      <h2>Um cuidado que começa por escutar.</h2>
+      <p>Cada rosto tem proporções próprias. Por isso o tratamento começa com uma avaliação completa — histórico de saúde, análise do sorriso e do contorno facial — antes de qualquer indicação.</p>
+    </div>
+    <div class="grade g3">
+      <div class="cartao">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/></svg></div>
+        <h3>Escuta antes de técnica</h3>
+        <p>Entender o que incomoda é parte do diagnóstico, não uma etapa separada dele.</p>
+      </div>
+      <div class="cartao">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 4-6"/></svg></div>
+        <h3>Plano por etapas</h3>
+        <p>Você sabe o que será feito, em que ordem, quanto custa e quanto tempo leva.</p>
+      </div>
+      <div class="cartao">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5"/></svg></div>
+        <h3>Decisão informada</h3>
+        <p>Cada procedimento vem com explicação de riscos, benefícios e alternativas, com termo assinado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="escura" id="tratamentos">
+  <div class="wrap">
+    <div class="cab">
+      <p class="olho">Tratamentos</p>
+      <h2>O que fazemos</h2>
+      <p>Odontologia estética e harmonização orofacial, avaliadas e executadas com registro completo no prontuário.</p>
+    </div>
+    <ul class="lista">
+      <li>Facetas e lentes de contato dental</li>
+      <li>Clareamento dental</li>
+      <li>Restaurações estéticas</li>
+      <li>Toxina botulínica</li>
+      <li>Preenchimento com ácido hialurônico</li>
+      <li>Bioestimuladores de colágeno</li>
+      <li>Fios de sustentação</li>
+      <li>Avaliação e planejamento do sorriso</li>
+    </ul>
+    <p style="margin-top:2rem;color:#bdb6a8;font-size:.9rem">
+      A indicação depende de avaliação clínica. Toda aplicação é registrada com produto, lote e validade.
+    </p>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <div class="cab">
+      <p class="olho">Como funciona</p>
+      <h2>Quatro passos, sem surpresa.</h2>
+    </div>
+    <div class="etapas">
+      <div class="etapa"><div><h3>Avaliação</h3><p>Conversa sobre saúde, exames e fotografias. Anamnese registrada no prontuário.</p></div></div>
+      <div class="etapa"><div><h3>Plano de tratamento</h3><p>Proposta por escrito com etapas, valores e prazos, para você decidir com calma.</p></div></div>
+      <div class="etapa"><div><h3>Execução</h3><p>Procedimentos em sessões programadas, com registro de lote e material utilizado.</p></div></div>
+      <div class="etapa"><div><h3>Acompanhamento</h3><p>Retornos agendados e orientações de cuidado entregues por escrito.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contato" id="contato">
+  <div class="wrap">
+    <div class="cab">
+      <p class="olho">Contato</p>
+      <h2>Vamos conversar sobre o seu caso?</h2>
+    </div>
+    <div class="bloco-contato">
+      <div>
+        <div class="dado"><b>WhatsApp</b><span><a data-zap data-txt>Falar com a clínica</a></span></div>
+        <div class="dado"><b>E-mail</b><span><a data-mail>—</a></span></div>
+        <div class="dado"><b>Endereço</b><span data-end>—</span></div>
+        <div class="dado"><b>Horário</b><span data-hora>—</span></div>
+        <a class="btn d" data-zap style="margin-top:.6rem">Agendar pelo WhatsApp</a>
+      </div>
+      <div class="mapa">
+        <b style="display:block;color:var(--texto);margin-bottom:.5rem">Antes de marcar</b>
+        Traga seus exames anteriores, se tiver. Se usa anticoagulante, tem alergia ou está grávida, avise no primeiro contato — isso muda a conduta.
+        <p style="margin:1rem 0 0;font-size:.85rem">Atendimento por agendamento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="ano">2026</span> Calm Clinique. Todos os direitos reservados.</div>
+    <div><a href="app/">Área da equipe<span class="tagpro">restrito</span></a></div>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   DADOS DA CLÍNICA — edite aqui o que aparece na página.
+   Deixar um campo vazio esconde o item (o WhatsApp, por exemplo).
+   ===================================================================== */
+const CLINICA = {
+  whatsapp: '',      // só números, com 55 e DDD. Ex.: '5581999999999'
+  mensagem: 'Olá! Vim pelo site e gostaria de agendar uma avaliação.',
+  email: '',         // ex.: 'contato@calmclinique.com.br'
+  endereco: '',      // ex.: 'Rua Exemplo, 123 — Boa Viagem, Recife/PE'
+  horario: ''        // ex.: 'Segunda a sexta, 9h às 18h'
+};
+
+(() => {
+  const $ = s => document.querySelector(s);
+  const ano = $('#ano'); if (ano) ano.textContent = new Date().getFullYear();
+
+  const num = String(CLINICA.whatsapp || '').replace(/\D/g, '');
+  const link = num ? 'https://wa.me/' + num + '?text=' + encodeURIComponent(CLINICA.mensagem) : '#contato';
+  document.querySelectorAll('[data-zap]').forEach(a => {
+    a.href = link;
+    if (a.hasAttribute('data-txt')) {
+      a.textContent = num ? 'Chamar no WhatsApp' : 'Configurar o WhatsApp';
+    }
+    if (!num) a.title = 'Informe o número em CLINICA.whatsapp';
+  });
+
+  const mail = document.querySelector('[data-mail]');
+  if (mail) { if (CLINICA.email) { mail.href = 'mailto:' + CLINICA.email; mail.textContent = CLINICA.email; }
+              else { mail.closest('.dado').hidden = true; } }
+
+  const end = document.querySelector('[data-end]');
+  if (end) { if (CLINICA.endereco) end.textContent = CLINICA.endereco; else end.closest('.dado').hidden = true; }
+
+  const hora = document.querySelector('[data-hora]');
+  if (hora) { if (CLINICA.horario) hora.textContent = CLINICA.horario; else hora.closest('.dado').hidden = true; }
+})();
+</script>
+</body>
 </html>
