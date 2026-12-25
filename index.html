@@ -9,6 +9,34 @@
 <meta property="og:title" content="Calm Clinique">
 <meta property="og:description" content="Seu sorriso, em equilíbrio com você. Odontologia estética e harmonização orofacial.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Calm Clinique">
+<link rel="canonical" href="https://calmclinique.github.io/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  "name": "Calm Clinique",
+  "description": "Clínica de odontologia estética e harmonização orofacial em Recife: lentes e facetas, implantes, clareamento e harmonização facial.",
+  "url": "https://calmclinique.github.io/",
+  "telephone": "+5581986191434",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Empresarial RioMar Trade Center, Torre A, sala 1901",
+    "addressLocality": "Recife",
+    "addressRegion": "PE",
+    "addressCountry": "BR"
+  },
+  "areaServed": { "@type": "City", "name": "Recife" },
+  "medicalSpecialty": "Dentistry",
+  "sameAs": [
+    "https://www.instagram.com/calmclinique",
+    "https://www.instagram.com/dra.amandapsantos"
+  ]
+}
+</script>
+<link rel="preconnect" href="https://www.google-analytics.com" crossorigin>
+<link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1f1c'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='34' fill='%23d8bd85' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
 <style>
 :root{
@@ -259,6 +287,64 @@ footer .dados p{margin-bottom:.9rem}
   .selos-hero{gap:10px 20px;font-size:.74rem}
 }
 </style>
+
+<script>
+  window.MEDICAO = {
+    adsId: '',
+    adsRotulo: '',
+    ga4: ''
+  };
+</script>
+<script>
+(function () {
+  var m = window.MEDICAO || {};
+  if (!m.adsId && !m.ga4) return;
+  var idPrincipal = m.adsId || m.ga4;
+  var g = document.createElement('script');
+  g.async = true;
+  g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(idPrincipal);
+  document.head.appendChild(g);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  gtag('js', new Date());
+  if (m.ga4) gtag('config', m.ga4, { anonymize_ip: true });
+  if (m.adsId) gtag('config', m.adsId);
+})();
+
+(function () {
+  var p = new URLSearchParams(location.search);
+  var marcas = {};
+  ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']
+    .forEach(function (k) { if (p.get(k)) marcas[k] = p.get(k); });
+  if (Object.keys(marcas).length) {
+    try { localStorage.setItem('origem_clinique', JSON.stringify(Object.assign({}, marcas, { quando: new Date().toISOString() }))); } catch (e) {}
+  }
+  window.origemClinique = function () {
+    try { return JSON.parse(localStorage.getItem('origem_clinique') || '{}'); } catch (e) { return {}; }
+  };
+
+  window.conversaoWhatsApp = function () {
+    var m = window.MEDICAO || {};
+    var o = window.origemClinique();
+    try {
+      if (window.gtag) {
+        if (m.adsId && m.adsRotulo) {
+          gtag('event', 'conversion', {
+            send_to: m.adsId + '/' + m.adsRotulo,
+            value: 1.0,
+            currency: 'BRL',
+            transaction_id: o.gclid || ('w' + Date.now())
+          });
+        }
+        gtag('event', 'clique_whatsapp', { origem: o.utm_source || (o.gclid ? 'google_ads' : 'organico') });
+      }
+    } catch (e) {}
+    if (location.search.indexOf('teste=1') > -1) {
+      console.log('[medicao] conversao registrada', { ads: !!(m.adsId && m.adsRotulo), origem: o });
+    }
+  };
+})();
+</script>
 </head>
 <body>
 <header id="topo">
@@ -442,13 +528,13 @@ footer .dados p{margin-bottom:.9rem}
     </div>
     <div class="rodape-base">
       <span>© <span id="ano">2026</span> Calm Clinique. Todos os direitos reservados.</span>
-      <a href="#" data-politica>Política de Privacidade</a>
+      <a href="politica.html" data-politica>Política de Privacidade</a>
     </div>
   </div>
 </footer>
 
 <div id="cookies" hidden>
-  <p>Usamos cookies para melhorar sua experiência. Ao continuar navegando, você concorda com o uso. <a href="#" data-politica>Política de Privacidade</a></p>
+  <p>Usamos cookies para melhorar sua experiência. Ao continuar navegando, você concorda com o uso. <a href="politica.html" data-politica>Política de Privacidade</a></p>
   <button type="button" id="aceitar">Aceitar</button>
 </div>
 
@@ -460,9 +546,9 @@ footer .dados p{margin-bottom:.9rem}
       espaço marcado "foto" e a página continua bonita.
    ===================================================================== */
 const CLINICA = {
-  whatsapp: '5581986191434',    // só números, com 55 e DDD
+  whatsapp: '5581986191434',
   mensagem: 'Olá! Vim pelo site e gostaria de agendar uma avaliação.',
-  telefone: '(81) 98619-1434',  // como aparece na tela
+  telefone: '(81) 98619-1434',
   email: '',
   endereco: 'Empresarial RioMar Trade Center, Torre A, sala 1901 — Recife, PE',
   horario: '',
@@ -471,7 +557,7 @@ const CLINICA = {
   instagramDono: 'https://www.instagram.com/donnyj_',
   facebook: '',
   mapa: 'https://www.google.com/maps?q=RioMar+Trade+Center+Torre+A+Recife&output=embed',
-  politica: ''                  // link da política de privacidade
+  politica: 'politica.html'
 };
 
 const FOTOS = {
@@ -527,12 +613,27 @@ const DEPOIMENTOS = [
   const ano = $('#ano'); if (ano) ano.textContent = new Date().getFullYear();
 
   const num = String(CLINICA.whatsapp || '').replace(/\D/g, '');
-  const link = num ? 'https://wa.me/' + num + '?text=' + encodeURIComponent(CLINICA.mensagem) : '#contato';
-  $$('[data-zap]').forEach(a => { a.href = link; if (!num) a.title = 'Informe o número em CLINICA.whatsapp'; });
+
+  const origem = (window.origemClinique && window.origemClinique()) || {};
+  const deOnde = origem.gclid || origem.gbraid || origem.wbraid ? ' (vim pelo Google)'
+    : origem.utm_source ? ' (vim pelo ' + String(origem.utm_source).replace(/[^\w\s.-]/g, '').slice(0, 24) + ')'
+    : '';
+  const texto = CLINICA.mensagem + deOnde;
+
+  const link = num ? 'https://wa.me/' + num + '?text=' + encodeURIComponent(texto) : '#contato';
+  $$('[data-zap]').forEach(a => {
+    a.href = link;
+    if (!num) { a.title = 'Informe o número em CLINICA.whatsapp'; return; }
+    a.addEventListener('click', () => {
+      try { window.conversaoWhatsApp && window.conversaoWhatsApp(); } catch (e) {}
+      a.dataset.clicado = '1';
+    });
+  });
 
   const liga = (sel, valor, fn) => { const el = $(sel); if (!el) return;
     if (valor) fn(el); else { const p = el.closest('p') || el; p.hidden = true; } };
-  liga('[data-tel]', CLINICA.telefone, el => { el.textContent = CLINICA.telefone; el.href = 'tel:+' + (num || ''); });
+  liga('[data-tel]', CLINICA.telefone, el => { el.textContent = CLINICA.telefone; el.href = 'tel:+' + (num || '');
+    el.addEventListener('click', () => { try { window.conversaoWhatsApp && window.conversaoWhatsApp(); } catch (e) {} }); });
   liga('[data-mail]', CLINICA.email, el => { el.textContent = CLINICA.email; el.href = 'mailto:' + CLINICA.email; });
   liga('[data-end]', CLINICA.endereco, el => { el.textContent = CLINICA.endereco; });
   liga('[data-hora]', CLINICA.horario, el => { el.textContent = CLINICA.horario; });
@@ -551,7 +652,7 @@ const DEPOIMENTOS = [
     ).join('');
     if (!redes.length) social.hidden = true;
   }
-  $$('[data-politica]').forEach(a => { if (CLINICA.politica) a.href = CLINICA.politica; });
+  $$('[data-politica]').forEach(a => { a.href = CLINICA.politica || 'politica.html'; });
 
   const hero = $('[data-foto-hero]');
   if (hero) {
