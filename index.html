@@ -1,1 +1,668 @@
-PLACEHOLDER_QUE_SERA_SUBSTITUIDO
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calm Clinique — Odontologia estética e harmonização facial</title>
+<meta name="description" content="Calm Clinique: odontologia estética, facetas, implantes e harmonização orofacial. Avaliação individual e plano de tratamento explicado passo a passo.">
+<meta name="theme-color" content="#0d1f1c">
+<meta property="og:title" content="Calm Clinique">
+<meta property="og:description" content="Seu sorriso, em equilíbrio com você. Odontologia estética e harmonização orofacial.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1f1c'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='34' fill='%23d8bd85' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --tinta:#0d1f1c; --tinta2:#132a26; --verde:#1d4a42;
+  --ouro:#c9a86f; --ouro2:#e3cfa8;
+  --areia:#f5f1e8; --creme:#ece4d5; --branco:#fff;
+  --texto:#1b2422; --suave:#6a756f; --linha:#e0d8c8;
+  --raio:18px; --larg:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--areia);color:var(--texto);
+  font:400 17px/1.7 "Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0;font-weight:300;letter-spacing:-.02em;line-height:1.1}
+p{margin:0}
+.wrap{max-width:var(--larg);margin:0 auto;padding:0 24px}
+.olho{display:block;font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--ouro);font-weight:600;margin-bottom:1.1rem}
+.serif{font-family:Georgia,"Times New Roman",serif}
+em{font-style:italic;color:var(--ouro);font-family:Georgia,serif}
+[hidden]{display:none!important}
+
+/* ---------- BOTÕES ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:999px;
+  font-size:.9rem;letter-spacing:.04em;border:1px solid transparent;cursor:pointer;
+  transition:transform .2s,background .2s,border-color .2s,color .2s;min-height:50px}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--ouro);color:#1b1408}
+.btn.p:hover{background:var(--ouro2)}
+.btn.v{border-color:rgba(255,255,255,.35);color:#fff}
+.btn.v:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+.btn.e{border-color:var(--tinta);color:var(--tinta)}
+.btn.e:hover{background:var(--tinta);color:var(--areia)}
+.btn .seta{transition:transform .2s}
+.btn:hover .seta{transform:translateX(3px)}
+
+/* ---------- TOPO ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:100;transition:background .3s,box-shadow .3s,padding .3s;
+  padding:18px 0}
+header.rolou{background:rgba(13,31,28,.94);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.08);padding:10px 0}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.marca{display:flex;align-items:center;gap:12px;color:#fff}
+.selo{width:42px;height:42px;border-radius:50%;border:1px solid rgba(216,189,133,.6);
+  display:grid;place-items:center;font-family:Georgia,serif;font-size:19px;color:var(--ouro2);flex:0 0 auto}
+.marca b{display:block;font-size:1.05rem;font-weight:400;letter-spacing:.12em;text-transform:uppercase;line-height:1.2}
+.marca small{display:block;font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:3px}
+nav.principal{display:flex;gap:30px;font-size:.86rem;letter-spacing:.04em}
+nav.principal a{color:rgba(255,255,255,.78);position:relative;padding:6px 0}
+nav.principal a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--ouro);transition:width .25s}
+nav.principal a:hover{color:#fff}
+nav.principal a:hover::after{width:100%}
+nav.principal .so-celular{display:none}
+nav.principal.aberta .so-celular{display:block;color:var(--ouro2);font-weight:600}
+.acoes-topo{display:flex;align-items:center;gap:12px}
+.acoes-topo .btn{padding:11px 22px;min-height:44px;font-size:.82rem}
+.mini{font-size:.76rem;color:rgba(255,255,255,.85);letter-spacing:.04em;
+  border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:10px 18px;
+  display:inline-flex;align-items:center;min-height:44px;transition:.2s}
+.mini:hover{color:var(--tinta);background:var(--ouro2);border-color:var(--ouro2)}
+.mini .txt-curto{display:none}
+#abreMenu{display:none;background:none;border:1px solid rgba(255,255,255,.3);color:#fff;
+  width:44px;height:44px;border-radius:10px;font-size:18px;cursor:pointer}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;
+  background:var(--tinta);color:#fff;overflow:hidden;padding:120px 0 64px}
+.hero-foto{position:absolute;inset:0;background-size:cover;background-position:center;
+  opacity:.55;transform:scale(1.02)}
+.hero::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(13,31,28,.55) 0%,rgba(13,31,28,.25) 35%,rgba(13,31,28,.92) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero h1{font-size:clamp(2.4rem,7vw,5.2rem);line-height:1.02;max-width:15ch;margin-bottom:1.6rem}
+.hero p{max-width:44ch;color:rgba(255,255,255,.82);font-size:clamp(1rem,1.5vw,1.15rem);margin-bottom:2.2rem}
+.hero .acoes{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.rolar{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;
+  font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.5);
+  display:flex;flex-direction:column;align-items:center;gap:8px}
+.rolar::after{content:"";width:1px;height:38px;background:linear-gradient(180deg,rgba(255,255,255,.5),transparent)}
+.selos-hero{display:flex;gap:30px;flex-wrap:wrap;margin-top:3rem;padding-top:1.6rem;
+  border-top:1px solid rgba(255,255,255,.16);font-size:.8rem;color:rgba(255,255,255,.65)}
+.selos-hero span::before{content:"·";color:var(--ouro);margin-right:9px;font-size:1.3rem;line-height:0}
+
+/* ---------- SEÇÕES ---------- */
+section{padding:clamp(64px,10vw,120px) 0}
+.cabeca{max-width:60ch;margin-bottom:clamp(36px,5vw,64px)}
+.cabeca h2{font-size:clamp(1.8rem,4.4vw,3.1rem)}
+.cabeca p{color:var(--suave);margin-top:1.2rem;font-size:1.03rem;max-width:52ch}
+
+/* texto + foto */
+.segredo .grade{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:center}
+.segredo h2{font-size:clamp(1.9rem,4.6vw,3.3rem);margin-bottom:1.6rem}
+.segredo p{color:var(--suave);margin-bottom:1.1rem}
+.frase{font-family:Georgia,serif;font-style:italic;font-size:clamp(1.25rem,2.4vw,1.7rem);
+  color:var(--ouro);line-height:1.45;margin-top:1.8rem;padding-left:22px;border-left:2px solid var(--ouro)}
+.moldura{position:relative;border-radius:var(--raio);overflow:hidden;aspect-ratio:4/5;background:var(--creme)}
+.moldura img{width:100%;height:100%;object-fit:cover}
+.moldura .vazio{width:100%;height:100%;display:grid;place-items:center;text-align:center;padding:24px;
+  background:linear-gradient(145deg,#e8dfce,#d8cdb7);color:#8b7c5f;font-size:.82rem;letter-spacing:.08em;line-height:1.6}
+.moldura .vazio b{display:block;font-size:2rem;font-family:Georgia,serif;color:#b09a6c;margin-bottom:8px;font-weight:400}
+
+/* faixa de confiança */
+.faixa-confianca{background:var(--tinta2);color:#fff;padding:26px 0}
+.faixa-confianca .wrap{display:flex;align-items:center;justify-content:center;gap:34px;flex-wrap:wrap}
+.faixa-confianca small{font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.faixa-confianca .item{font-family:Georgia,serif;font-size:1.05rem;letter-spacing:.06em;color:rgba(255,255,255,.8)}
+
+/* serviços */
+.escura{background:var(--tinta);color:#fff}
+.escura h2,.escura h3{color:#fff}
+.escura .cabeca p{color:rgba(255,255,255,.62)}
+.escura .olho{color:var(--ouro2)}
+.cards{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));justify-content:center}
+.card-serv{max-width:420px;margin:0 auto;width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:var(--raio);
+  overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s,background .25s}
+.card-serv:hover{transform:translateY(-5px);border-color:rgba(201,168,111,.5);background:rgba(255,255,255,.07)}
+.card-serv .foto{aspect-ratio:4/3;background:#1b3a34;position:relative;overflow:hidden}
+.card-serv .foto img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card-serv:hover .foto img{transform:scale(1.05)}
+.card-serv .foto .vazio{width:100%;height:100%;display:grid;place-items:center;
+  background:linear-gradient(145deg,#1b3a34,#122824);color:rgba(255,255,255,.25);font-size:.72rem;letter-spacing:.14em}
+.card-serv .corpo{padding:22px 22px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card-serv h3{font-size:1.12rem;letter-spacing:0}
+.card-serv p{font-size:.9rem;color:rgba(255,255,255,.6);flex:1}
+.mais{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ouro2);
+  display:inline-flex;align-items:center;gap:8px}
+
+/* equipe */
+.equipe .grade{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));justify-content:center}
+.equipe .pessoa{max-width:400px;margin:0 auto;width:100%}
+.pessoa{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden}
+.pessoa .foto{aspect-ratio:1/1;background:var(--creme);overflow:hidden}
+.pessoa .foto img{width:100%;height:100%;object-fit:cover}
+.pessoa .foto .vazio{width:100%;height:100%;display:grid;place-items:center;
+  background:linear-gradient(145deg,#e8dfce,#d8cdb7);color:#a08e6d;font-family:Georgia,serif;font-size:2.4rem}
+.pessoa .corpo{padding:24px}
+.pessoa h3{font-size:1.2rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pessoa .cargo{font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ouro);margin-bottom:14px}
+.pessoa ul{margin:0;padding:0;list-style:none;font-size:.88rem;color:var(--suave);line-height:1.6}
+.pessoa li{padding:5px 0 5px 16px;position:relative}
+.pessoa li::before{content:"";position:absolute;left:0;top:13px;width:5px;height:5px;border-radius:50%;background:var(--ouro)}
+
+/* tecnologias: carrossel */
+.carrossel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;
+  scrollbar-width:none;-ms-overflow-style:none}
+.carrossel::-webkit-scrollbar{display:none}
+.tec{flex:0 0 clamp(240px,32vw,330px);scroll-snap-align:start;border-radius:var(--raio);overflow:hidden;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.tec .foto{aspect-ratio:1/1;overflow:hidden}
+.tec .foto img{width:100%;height:100%;object-fit:cover}
+.tec .foto .vazio{width:100%;height:100%;display:grid;place-items:center;text-align:center;padding:20px;
+  background:linear-gradient(145deg,#1b3a34,#122824);color:rgba(255,255,255,.3);font-size:.72rem;letter-spacing:.12em}
+.tec .legenda{padding:16px 18px}
+.tec h4{font-size:.98rem;font-weight:400;letter-spacing:.02em}
+.tec small{display:block;color:rgba(255,255,255,.5);font-size:.78rem;margin-top:4px}
+.setas{display:flex;gap:10px;margin-top:22px}
+.setas button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);
+  background:transparent;color:#fff;font-size:16px;cursor:pointer;transition:.2s}
+.setas button:hover{background:var(--ouro);border-color:var(--ouro);color:#1b1408}
+
+/* ambiente */
+.clinica p{color:rgba(255,255,255,.66);margin-bottom:1.1rem;font-size:.98rem}
+.clinica .colunas{display:grid;gap:34px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:2.6rem}
+.clinica .colunas h3{font-size:1rem;letter-spacing:.02em;margin-bottom:.5rem;color:var(--ouro2)}
+
+/* depoimentos */
+.depo .grade{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));justify-content:center}
+.depo-card{max-width:400px;margin:0 auto;width:100%;background:#fff;border:1px solid var(--linha);
+  border-radius:var(--raio);overflow:hidden;display:flex;flex-direction:column}
+.depo-card .video{aspect-ratio:4/5;background:var(--creme);position:relative;display:grid;place-items:center}
+.depo-card .video img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.depo-card .play{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.92);
+  display:grid;place-items:center;position:relative;z-index:2;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.depo-card .play::after{content:"";width:0;height:0;border-left:15px solid var(--tinta);
+  border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.depo-card .corpo{padding:20px}
+.depo-card .estrelas{color:var(--ouro);letter-spacing:.15em;font-size:.85rem;margin-bottom:8px}
+.depo-card p{font-size:.9rem;color:var(--suave);line-height:1.6}
+.depo-card strong{display:block;font-size:.82rem;color:var(--texto);margin-top:12px;font-weight:600}
+
+/* cta final */
+.cta{background:linear-gradient(160deg,var(--verde),var(--tinta));color:#fff;text-align:center}
+.cta h2{font-size:clamp(1.9rem,5vw,3.4rem);max-width:20ch;margin:0 auto 1.4rem}
+.cta p{color:rgba(255,255,255,.72);max-width:46ch;margin:0 auto 2.4rem}
+
+/* rodapé */
+footer{background:var(--tinta);color:#fff;padding:clamp(56px,8vw,92px) 0 30px}
+.rodape-grade{display:grid;gap:40px;grid-template-columns:1.2fr 1fr 1fr;margin-bottom:50px}
+footer h4{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ouro2);margin-bottom:1.2rem}
+footer p,footer a{color:rgba(255,255,255,.68);font-size:.92rem;line-height:1.8}
+footer a:hover{color:#fff}
+footer .dados p{margin-bottom:.9rem}
+.social{display:flex;gap:8px;margin-top:1.2rem;flex-wrap:wrap}
+.social a{border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;transition:.2s}
+.social a:hover{background:var(--ouro);border-color:var(--ouro);color:#1b1408}
+.mapa-box{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.05);min-height:170px;display:grid;place-items:center;text-align:center;padding:20px}
+.mapa-box span{font-size:.82rem;color:rgba(255,255,255,.55);line-height:1.7}
+.rodape-base{border-top:1px solid rgba(255,255,255,.12);padding-top:26px;display:flex;
+  justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:.78rem;color:rgba(255,255,255,.42)}
+.rodape-base a{color:rgba(255,255,255,.42);font-size:.78rem}
+
+/* cookies */
+#cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:200;max-width:760px;margin:0 auto;
+  background:var(--branco);border:1px solid var(--linha);border-radius:14px;padding:18px 20px;
+  box-shadow:0 18px 48px rgba(0,0,0,.2);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+#cookies p{flex:1;font-size:.82rem;color:var(--suave);line-height:1.55;min-width:220px;margin:0}
+#cookies a{color:var(--verde);text-decoration:underline}
+#cookies button{padding:10px 20px;border-radius:999px;border:1px solid var(--tinta);
+  background:var(--tinta);color:#fff;font:inherit;font-size:.8rem;cursor:pointer;min-height:42px}
+
+/* animação suave */
+.aparece{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.aparece.visivel{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .aparece{opacity:1;transform:none;transition:none}
+  .btn:hover{transform:none}
+}
+
+/* responsivo */
+@media (max-width:900px){
+  nav.principal{display:none}
+  nav.principal.aberta{display:flex;position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;gap:0;background:rgba(13,31,28,.98);padding:10px 24px 20px;
+    border-top:1px solid rgba(255,255,255,.1)}
+  nav.principal.aberta a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:.95rem}
+  #abreMenu{display:block}
+  .segredo .grade{grid-template-columns:1fr}
+  .moldura{aspect-ratio:4/3;order:-1}
+  .rodape-grade{grid-template-columns:1fr}
+  .hero{min-height:92svh;padding-top:104px}
+}
+@media (max-width:560px){
+  .acoes-topo .btn{display:none}
+  .acoes-topo{gap:8px}
+  .acoes-topo .mini{padding:0 14px;font-size:.74rem;min-height:40px}
+  .mini .txt-longo{display:none}
+  .mini .txt-curto{display:inline}
+  .topo{gap:10px}
+  .marca .selo{width:34px;height:34px;font-size:16px}
+  .marca b{font-size:.9rem;letter-spacing:.06em}
+  #abreMenu{width:40px;height:40px;font-size:16px}
+  .marca small{display:none}
+  .hero h1{max-width:18ch}
+  .selos-hero{gap:10px 20px;font-size:.74rem}
+}
+</style>
+</head>
+<body>
+<header id="topo">
+  <div class="wrap topo">
+    <a class="marca" href="#inicio" aria-label="Calm Clinique, início">
+      <span class="selo" aria-hidden="true">C</span>
+      <span><b>Calm Clinique</b><small>Odontologia estética</small></span>
+    </a>
+    <button id="abreMenu" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="principal" id="menu">
+      <a href="#inicio">Início</a>
+      <a href="#clinica">A clínica</a>
+      <a href="#tratamentos">Tratamentos</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#contato">Contato</a>
+      <a href="app/" class="so-celular">Entrar no sistema →</a>
+    </nav>
+    <div class="acoes-topo">
+      <a class="mini" href="app/" aria-label="Entrar no sistema"><span class="txt-longo">Entrar no sistema</span><span class="txt-curto">Entrar</span></a>
+      <a class="btn p" data-zap href="#contato">Agendar consulta</a>
+    </div>
+  </div>
+</header>
+
+<div class="hero" id="inicio">
+  <div class="hero-foto" data-foto-hero></div>
+  <div class="wrap">
+    <span class="olho">Harmonização orofacial e estética dental</span>
+    <h1>Deixe seu sorriso <em>falar</em> por você.</h1>
+    <p>Avaliação individual, plano de tratamento explicado passo a passo e acompanhamento próximo — do primeiro exame ao resultado final.</p>
+    <div class="acoes">
+      <a class="btn p" data-zap>Agendar consulta <span class="seta">→</span></a>
+      <a class="btn v" href="#tratamentos">Ver tratamentos</a>
+    </div>
+    <div class="selos-hero">
+      <span>Atendimento individualizado</span>
+      <span>Plano por escrito</span>
+      <span>Retorno incluído</span>
+      <span>Registro completo em prontuário</span>
+    </div>
+  </div>
+  <div class="rolar">Role</div>
+</div>
+
+<section class="segredo" id="clinica">
+  <div class="wrap grade aparece">
+    <div>
+      <span class="olho">A clínica</span>
+      <h2>Conheça o cuidado por trás da Calm Clinique</h2>
+      <p>Somos especialistas em odontologia estética, reabilitação oral e harmonização orofacial. Cada tratamento começa por uma avaliação completa — histórico de saúde, análise do sorriso e do contorno facial — antes de qualquer indicação.</p>
+      <p>Nossa missão é devolver confiança e bem-estar por meio de sorrisos naturais, respeitando as proporções de cada rosto.</p>
+      <p class="frase">Cada rosto tem medidas próprias. O tratamento começa por escutar.</p>
+    </div>
+    <div class="moldura" data-foto="clinica">
+      <div class="vazio"><div><b>Foto</b>da clínica ou do consultório</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="faixa-confianca">
+  <div class="wrap">
+    <small>Tecnologia e materiais</small>
+    <span class="item">Registro de lote</span>
+    <span class="item">Fotografia clínica</span>
+    <span class="item">Escaneamento digital</span>
+    <span class="item">Prontuário eletrônico</span>
+  </div>
+</div>
+
+<section class="escura" id="tratamentos">
+  <div class="wrap">
+    <div class="cabeca aparece">
+      <span class="olho">Tratamentos</span>
+      <h2>Entenda as soluções</h2>
+      <p>Do tratamento estético avançado ao cuidado essencial da saúde bucal. A indicação depende sempre de avaliação clínica.</p>
+    </div>
+    <div class="cards" id="cardsTratamentos"></div>
+  </div>
+</section>
+
+<section class="equipe" id="equipe">
+  <div class="wrap">
+    <div class="cabeca aparece">
+      <span class="olho">Equipe</span>
+      <h2>Quem cuida do seu sorriso</h2>
+      <p>Profissionais com formação específica em estética, reabilitação e harmonização.</p>
+    </div>
+    <div class="grade" id="gradeEquipe"></div>
+  </div>
+</section>
+
+<section class="escura" id="tecnologias">
+  <div class="wrap">
+    <div class="cabeca aparece">
+      <span class="olho">Estrutura</span>
+      <h2>Nossas tecnologias</h2>
+      <p>Recursos que tornam o diagnóstico mais preciso e o procedimento mais confortável.</p>
+    </div>
+    <div class="carrossel" id="carrosselTec"></div>
+    <div class="setas">
+      <button type="button" data-rolar="-1" aria-label="Anterior">←</button>
+      <button type="button" data-rolar="1" aria-label="Próximo">→</button>
+    </div>
+  </div>
+</section>
+
+<section class="escura clinica" style="padding-top:0">
+  <div class="wrap">
+    <div class="cabeca aparece">
+      <span class="olho">O ambiente</span>
+      <h2>Inovação e elegância</h2>
+      <p>Cada detalhe do ambiente foi pensado para oferecer conforto e tranquilidade em um momento que costuma gerar expectativa.</p>
+    </div>
+    <div class="colunas aparece">
+      <div>
+        <h3>Tecnologia</h3>
+        <p>Equipamentos de diagnóstico que permitem planejar com precisão antes de começar.</p>
+      </div>
+      <div>
+        <h3>Conforto</h3>
+        <p>Anestesia tópica, tempo de espera reduzido e agenda respeitada.</p>
+      </div>
+      <div>
+        <h3>Cuidado completo</h3>
+        <p>Orientações de pós-procedimento entregues por escrito, com contato direto para dúvidas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="depo">
+  <div class="wrap">
+    <div class="cabeca aparece">
+      <span class="olho">Depoimentos</span>
+      <h2>Veja o que dizem sobre nós</h2>
+      <p>Relatos de quem passou pelo tratamento. Resultados variam de pessoa para pessoa.</p>
+    </div>
+    <div class="grade" id="gradeDepo"></div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap aparece">
+    <span class="olho" style="color:var(--ouro2)">Vamos começar</span>
+    <h2>O próximo passo é o seu sorriso.</h2>
+    <p>A avaliação é o primeiro encontro: conversamos sobre o que incomoda, examinamos e montamos o plano com valores e prazos.</p>
+    <a class="btn p" data-zap>Agendar minha consulta <span class="seta">→</span></a>
+  </div>
+</section>
+
+<footer id="contato">
+  <div class="wrap">
+    <div class="rodape-grade">
+      <div class="dados">
+        <a class="marca" href="#inicio" style="margin-bottom:1.4rem">
+          <span class="selo" aria-hidden="true">C</span>
+          <span><b>Calm Clinique</b><small>Odontologia estética</small></span>
+        </a>
+        <p data-end>—</p>
+        <p data-hora>—</p>
+        <p><a data-tel>—</a></p>
+        <p><a data-mail>—</a></p>
+        <p><a href="app/" style="display:inline-flex;align-items:center;gap:8px;margin-top:.4rem;
+              border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:11px 20px;color:#fff">
+          Entrar no sistema <span style="color:var(--ouro2)">→</span></a></p>
+        <div class="social" id="social"></div>
+      </div>
+      <div>
+        <h4>Navegar</h4>
+        <p><a href="#inicio">Início</a></p>
+        <p><a href="#clinica">A clínica</a></p>
+        <p><a href="#tratamentos">Tratamentos</a></p>
+        <p><a href="#equipe">Equipe</a></p>
+      </div>
+      <div>
+        <h4>Onde estamos</h4>
+        <div class="mapa-box" data-mapa>
+          <span>O mapa aparece aqui quando você informar o endereço.</span>
+        </div>
+      </div>
+    </div>
+    <div class="rodape-base">
+      <span>© <span id="ano">2026</span> Calm Clinique. Todos os direitos reservados.</span>
+      <a href="#" data-politica>Política de Privacidade</a>
+    </div>
+  </div>
+</footer>
+
+<div id="cookies" hidden>
+  <p>Usamos cookies para melhorar sua experiência. Ao continuar navegando, você concorda com o uso. <a href="#" data-politica>Política de Privacidade</a></p>
+  <button type="button" id="aceitar">Aceitar</button>
+</div>
+
+<script>
+/* =====================================================================
+   DADOS DA CLÍNICA — é só aqui que você edita.
+   1) Preencha os contatos. Campo vazio simplesmente não aparece.
+   2) Para as fotos, cole o endereço de cada imagem. Sem foto, fica um
+      espaço marcado "foto" e a página continua bonita.
+   ===================================================================== */
+const CLINICA = {
+  whatsapp: '5581986191434',    // só números, com 55 e DDD
+  mensagem: 'Olá! Vim pelo site e gostaria de agendar uma avaliação.',
+  telefone: '(81) 98619-1434',  // como aparece na tela
+  email: '',
+  endereco: 'Empresarial RioMar Trade Center, Torre A, sala 1901 — Recife, PE',
+  horario: '',
+  instagram: 'https://www.instagram.com/calmclinique',
+  instagramAmanda: 'https://www.instagram.com/dra.amandapsantos',
+  instagramDono: 'https://www.instagram.com/donnyj_',
+  facebook: '',
+  mapa: 'https://www.google.com/maps?q=RioMar+Trade+Center+Torre+A+Recife&output=embed',
+  politica: ''                  // link da política de privacidade
+};
+
+const FOTOS = {
+  hero: '',
+  clinica: '',
+  tratamentos: { facetas:'', implantes:'', dentistica:'', gengiva:'', harmonizacao:'', clareamento:'' },
+  equipe: { },
+  tecnologias: { },
+  depoimentos: { }
+};
+
+const TRATAMENTOS = [
+  { chave:'facetas', titulo:'Lentes e facetas',
+    texto:'Lâminas finas de porcelana ou resina que corrigem forma, cor e pequenos desalinhamentos, preservando o máximo do dente.' },
+  { chave:'implantes', titulo:'Implantes',
+    texto:'Reposição de dentes perdidos com planejamento digital e acompanhamento até a coroa final.' },
+  { chave:'dentistica', titulo:'Dentística restauradora',
+    texto:'Restaurações estéticas que devolvem função e naturalidade, com escolha de cor feita junto com você.' },
+  { chave:'gengiva', titulo:'Cirurgias gengivais',
+    texto:'Correção do contorno da gengiva e tratamento de retrações, para um sorriso proporcional.' },
+  { chave:'harmonizacao', titulo:'Harmonização orofacial',
+    texto:'Toxina botulínica, preenchimento e bioestimuladores com registro de produto, lote e validade.' },
+  { chave:'clareamento', titulo:'Clareamento',
+    texto:'Protocolo em consultório ou caseiro supervisionado, com controle de sensibilidade.' }
+];
+
+const EQUIPE = [
+  { chave:'dra-amanda', nome:'Dra. Amanda', cargo:'Fundadora · Responsável técnica',
+    instagram:'instagramAmanda',
+    itens:['Fundadora da Calm Clinique','Cirurgiã-dentista','Estética e harmonização orofacial','Avaliação e planejamento do sorriso'] },
+  { chave:'dono', nome:'Donaldson Johnson', cargo:'Direção',
+    instagram:'instagramDono',
+    itens:['Direção da Calm Clinique','Atendimento e experiência do paciente'] }
+];
+
+const TECNOLOGIAS = [
+  { chave:'scanner', titulo:'Escaneamento digital', texto:'Moldagem sem massa, mais conforto e precisão.' },
+  { chave:'fotografia', titulo:'Fotografia clínica', texto:'Registro padronizado para comparar antes e depois.' },
+  { chave:'prontuario', titulo:'Prontuário eletrônico', texto:'Histórico completo, com registro de lote de cada produto.' }
+];
+
+const DEPOIMENTOS = [
+  { chave:'a', nome:'Paciente', texto:'Relato do atendimento e do resultado.' },
+  { chave:'b', nome:'Paciente', texto:'Relato do atendimento e do resultado.' },
+  { chave:'c', nome:'Paciente', texto:'Relato do atendimento e do resultado.' }
+];
+
+/* ------------------------- daqui para baixo não precisa mexer ------------------------- */
+(() => {
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const esc = t => String(t ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+  const ano = $('#ano'); if (ano) ano.textContent = new Date().getFullYear();
+
+  const num = String(CLINICA.whatsapp || '').replace(/\D/g, '');
+  const link = num ? 'https://wa.me/' + num + '?text=' + encodeURIComponent(CLINICA.mensagem) : '#contato';
+  $$('[data-zap]').forEach(a => { a.href = link; if (!num) a.title = 'Informe o número em CLINICA.whatsapp'; });
+
+  const liga = (sel, valor, fn) => { const el = $(sel); if (!el) return;
+    if (valor) fn(el); else { const p = el.closest('p') || el; p.hidden = true; } };
+  liga('[data-tel]', CLINICA.telefone, el => { el.textContent = CLINICA.telefone; el.href = 'tel:+' + (num || ''); });
+  liga('[data-mail]', CLINICA.email, el => { el.textContent = CLINICA.email; el.href = 'mailto:' + CLINICA.email; });
+  liga('[data-end]', CLINICA.endereco, el => { el.textContent = CLINICA.endereco; });
+  liga('[data-hora]', CLINICA.horario, el => { el.textContent = CLINICA.horario; });
+
+  const social = $('#social');
+  if (social) {
+    const redes = [
+      ['Instagram', CLINICA.instagram],
+      ['@dra.amandapsantos', CLINICA.instagramAmanda],
+      ['@donnyj_', CLINICA.instagramDono],
+      ['Facebook', CLINICA.facebook]
+    ].filter(([, u]) => u);
+    social.innerHTML = redes.map(([nome, u]) =>
+      `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(nome)}" title="${esc(nome)}"
+          style="width:auto;padding:0 16px;height:42px;border-radius:999px;font-size:.78rem;letter-spacing:.04em">${esc(nome)}</a>`
+    ).join('');
+    if (!redes.length) social.hidden = true;
+  }
+  $$('[data-politica]').forEach(a => { if (CLINICA.politica) a.href = CLINICA.politica; });
+
+  const hero = $('[data-foto-hero]');
+  if (hero) {
+    if (FOTOS.hero) hero.style.backgroundImage = `url("${FOTOS.hero}")`;
+    else hero.style.background = 'radial-gradient(circle at 30% 20%,#1f4d44,#0a1815 70%)';
+  }
+
+  const mol = $('[data-foto="clinica"]');
+  if (mol && FOTOS.clinica) mol.innerHTML = `<img src="${esc(FOTOS.clinica)}" alt="Consultório da Calm Clinique" loading="lazy">`;
+
+  const mapa = $('[data-mapa]');
+  if (mapa && CLINICA.mapa) mapa.innerHTML = `<iframe src="${esc(CLINICA.mapa)}" width="100%" height="200" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Localização da clínica"></iframe>`;
+  else if (mapa && CLINICA.endereco) mapa.innerHTML = `<span>${esc(CLINICA.endereco)}</span>`;
+
+  const cards = $('#cardsTratamentos');
+  if (cards) cards.innerHTML = TRATAMENTOS.map(t => {
+    const foto = (FOTOS.tratamentos || {})[t.chave];
+    const img = foto ? `<img src="${esc(foto)}" alt="${esc(t.titulo)}" loading="lazy">` : `<div class="vazio">foto</div>`;
+    return `<article class="card-serv aparece">
+      <div class="foto">${img}</div>
+      <div class="corpo">
+        <h3>${esc(t.titulo)}</h3>
+        <p>${esc(t.texto)}</p>
+        <a class="mais" href="${link}" ${num ? 'target="_blank" rel="noopener"' : ''}>Agendar <span class="seta">→</span></a>
+      </div>
+    </article>`;
+  }).join('');
+
+  const eq = $('#gradeEquipe');
+  if (eq) eq.innerHTML = EQUIPE.map(p => {
+    const foto = (FOTOS.equipe || {})[p.chave];
+    const img = foto ? `<img src="${esc(foto)}" alt="${esc(p.nome)}" loading="lazy">`
+                     : `<div class="vazio">${esc(p.nome.split(' ').slice(-1)[0].charAt(0))}</div>`;
+    return `<article class="pessoa aparece">
+      <div class="foto">${img}</div>
+      <div class="corpo">
+        <h3>${esc(p.nome)}</h3>
+        <div class="cargo">${esc(p.cargo)}</div>
+        <ul>${p.itens.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+        ${p.instagram && CLINICA[p.instagram] ? `<a class="mais" style="margin-top:14px" href="${esc(CLINICA[p.instagram])}" target="_blank" rel="noopener">Instagram <span class="seta">→</span></a>` : ''}
+      </div>
+    </article>`;
+  }).join('');
+
+  const car = $('#carrosselTec');
+  if (car) car.innerHTML = TECNOLOGIAS.map(t => {
+    const foto = (FOTOS.tecnologias || {})[t.chave];
+    const img = foto ? `<img src="${esc(foto)}" alt="${esc(t.titulo)}" loading="lazy">` : `<div class="vazio">${esc(t.titulo)}</div>`;
+    return `<article class="tec">
+      <div class="foto">${img}</div>
+      <div class="legenda"><h4>${esc(t.titulo)}</h4><small>${esc(t.texto)}</small></div>
+    </article>`;
+  }).join('');
+
+  const caixaSetas = document.querySelector('.setas');
+  const carrossel = $('#carrosselTec');
+  const confereSetas = () => {
+    if (!caixaSetas || !carrossel) return;
+    caixaSetas.hidden = carrossel.scrollWidth <= carrossel.clientWidth + 8;
+  };
+  $$('[data-rolar]').forEach(b => b.addEventListener('click', () => {
+    if (!carrossel) return;
+    carrossel.scrollBy({ left: (+b.dataset.rolar) * Math.min(340, carrossel.clientWidth * .85), behavior: 'smooth' });
+  }));
+  confereSetas();
+  addEventListener('resize', confereSetas);
+
+  const dep = $('#gradeDepo');
+  if (dep) dep.innerHTML = DEPOIMENTOS.map(d => {
+    const foto = (FOTOS.depoimentos || {})[d.chave];
+    return `<article class="depo-card aparece">
+      <div class="video">
+        ${foto ? `<img src="${esc(foto)}" alt="" loading="lazy">` : ''}
+        <span class="play" aria-hidden="true"></span>
+      </div>
+      <div class="corpo">
+        <div class="estrelas" aria-label="5 de 5">★★★★★</div>
+        <p>${esc(d.texto)}</p>
+        <strong>${esc(d.nome)}</strong>
+      </div>
+    </article>`;
+  }).join('');
+
+  const botao = $('#abreMenu'), menu = $('#menu');
+  if (botao) botao.addEventListener('click', () => {
+    const aberto = menu.classList.toggle('aberta');
+    botao.setAttribute('aria-expanded', String(aberto));
+  });
+  $$('#menu a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.remove('aberta'); botao && botao.setAttribute('aria-expanded', 'false');
+  }));
+
+  const head = $('#topo');
+  const aoRolar = () => head && head.classList.toggle('rolou', scrollY > 40);
+  aoRolar(); addEventListener('scroll', aoRolar, { passive: true });
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visivel'); io.unobserve(e.target); }
+    }), { threshold: .12 });
+    $$('.aparece').forEach(el => io.observe(el));
+  } else $$('.aparece').forEach(el => el.classList.add('visivel'));
+
+  const cx = $('#cookies');
+  if (cx) {
+    let aceitou = false;
+    try { aceitou = localStorage.getItem('cookies-ok') === '1'; } catch (e) {}
+    if (!aceitou) setTimeout(() => { cx.hidden = false; }, 900);
+    $('#aceitar').onclick = () => { try { localStorage.setItem('cookies-ok', '1'); } catch (e) {} cx.hidden = true; };
+  }
+})();
+</script>
+</body>
+</html>
