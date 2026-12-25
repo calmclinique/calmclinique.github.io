@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sistema da Clínica — Calm Clinique</title>
+<link rel="apple-touch-icon" href="https://imfmazfqpfgoucobxfkw.supabase.co/storage/v1/object/public/site/app/icon-192.png">
+<link rel="icon" href="https://imfmazfqpfgoucobxfkw.supabase.co/storage/v1/object/public/site/app/icon-192.png">
+<meta name="theme-color" content="#17655c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Clínica">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Área restrita da equipe: agenda, prontuário, odontograma, mapa facial, estoque, financeiro, contratos e documentos.">
+<link rel="stylesheet" href="https://imfmazfqpfgoucobxfkw.supabase.co/storage/v1/object/public/site/app/estilo.css">
+</head>
+<body>
+
+<form id="login" class="card login" hidden>
+  <h2>Entrar</h2>
+  <p class="mut">Use o e-mail e a senha liberados pela clínica.</p>
+  <label>E-mail<input id="email" type="email" required autocomplete="username" inputmode="email"></label>
+  <label>Senha<input id="senha" type="password" required autocomplete="current-password"></label>
+  <button class="p" type="submit">Entrar</button>
+  <p id="lmsg" role="status" class="al"></p>
+  <p class="mut" id="modo"></p>
+</form>
+
+<div id="app" hidden>
+  <header>
+    <div class="topo">
+      <div><h1>Sistema da Clínica</h1><small id="quem" class="mut"></small></div>
+      <button type="button" id="menu" class="icon" aria-label="Menu" aria-expanded="false">&#8943;</button>
+    </div>
+    <div id="status" class="stat" role="status"><small>Conectando…</small></div>
+    <nav id="nav" aria-label="Seções"></nav>
+  </header>
+
+  <div id="menu-painel" class="menu" hidden>
+    <button type="button" id="copia">Baixar cópia dos dados</button>
+    <button type="button" id="copia-tudo">Cópia completa (com arquivos)</button>
+    <button type="button" id="restaurar">Restaurar de uma cópia</button>
+    <button type="button" id="instalar" hidden>Instalar no aparelho</button>
+    <button type="button" id="sair" class="perigo">Sair</button>
+    <small class="mut" id="versao"></small>
+  </div>
+
+  <div id="pm" hidden></div>
+  <main>
+    <button id="subir" hidden>Enviar os dados deste aparelho para a nuvem</button>
+    <div id="m"></div>
+  </main>
+</div>
+
+<input type="file" id="arquivo-restaurar" accept="application/json,.json" hidden>
+<div id="print" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://imfmazfqpfgoucobxfkw.supabase.co/storage/v1/object/public/site/app/config.js"></script>
+<script src="https://imfmazfqpfgoucobxfkw.supabase.co/storage/v1/object/public/site/app/nuvem.js"></script>
+<script src="https://imfmazfqpfgoucobxfkw.supabase.co/storage/v1/object/public/site/app/js/app.js" defer></script>
+</body>
+</html>
